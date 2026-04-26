@@ -12,3 +12,4 @@ C:\Users\Leoga\OneDrive\VS Code Stuff\C#\NumberGuessingGame\obj\Debug\net10.0\re
 C:\Users\Leoga\OneDrive\VS Code Stuff\C#\NumberGuessingGame\obj\Debug\net10.0\NumberGuessingGame.pdb
 C:\Users\Leoga\OneDrive\VS Code Stuff\C#\NumberGuessingGame\obj\Debug\net10.0\NumberGuessingGame.genruntimeconfig.cache
 C:\Users\Leoga\OneDrive\VS Code Stuff\C#\NumberGuessingGame\obj\Debug\net10.0\ref\NumberGuessingGame.dll
+C:\Users\Leoga\OneDrive\VS Code Stuff\C#\NumberGuessingGame\obj\Debug\net10.0\NumberGuessingGame.sourcelink.json

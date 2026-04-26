@@ -98,9 +98,34 @@ namespace NumberGuessingGame
 
     class Program
     {
-        static void Main(string[] args)
+        static Level GetDifficulty()
         {
-            NumberGuessingGame game = new NumberGuessingGame(Level.EASY);
+            while (true)
+            {
+                Console.Write("Enter difficulty: EASY (1), MEDIUM (2), HARD (3): ");
+
+                switch (Console.ReadLine())
+                {
+                    case ("1"):
+                        return Level.EASY;
+                    
+                    case ("2"):
+                        return Level.MEDIUM;
+
+                    case ("3"):
+                        return Level.HARD;
+
+                    default:
+                        Console.WriteLine("Must enter 1, 2 or 3!");
+                        break;
+                }
+            }
+        }
+
+        static void Main()
+        {
+            Level level = GetDifficulty();       
+            NumberGuessingGame game = new NumberGuessingGame(level);
             game.PlayGame();
         }
     }
