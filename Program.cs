@@ -11,17 +11,22 @@ namespace NumberGuessingGame
 
     class NumberGuessingGame
     {
-        private readonly int min;
-        private readonly int max;
+        private int min;
+        private int max;
 
-        private readonly Level level;
+        private Level level;
         private readonly Random rand = new Random();
 
-        public NumberGuessingGame(Level level)
+        public void ChangeLevel(Level level)
         {
             this.level = level;
             min = 1;
             max = (int) level;
+        }
+
+        public NumberGuessingGame(Level level = Level.EASY)
+        {
+            ChangeLevel(level);
         }
 
 
@@ -98,7 +103,7 @@ namespace NumberGuessingGame
 
     class Program
     {
-        static Level GetDifficulty()
+        static Level GetLevel()
         {
             while (true)
             {
@@ -124,9 +129,39 @@ namespace NumberGuessingGame
 
         static void Main()
         {
-            Level level = GetDifficulty();       
-            NumberGuessingGame game = new NumberGuessingGame(level);
-            game.PlayGame();
+            NumberGuessingGame game = new NumberGuessingGame();
+            bool playing = true;
+
+            while (playing)
+            {
+                // Gets level from user and starts game
+                Level level = GetLevel();
+                game.ChangeLevel(level);
+                game.PlayGame();
+
+
+                // Asks if user wants to play again
+                while (true)
+                {
+                    Console.Write("Continue playing?: Yes (y), No (n): ");
+                    string continuePlaying = Console.ReadLine().ToLower();
+
+                    if (continuePlaying == "y")
+                    {
+                        Console.Clear();
+                        break;
+                    }
+                    else if (continuePlaying == "n")
+                    {
+                        playing = false;
+                        break;
+                    }
+                    else
+                    {
+                        Console.WriteLine("Must enter y or n!");
+                    }
+                }
+            }
         }
     }
 }
